@@ -308,16 +308,10 @@ function bindRotation(viewer, surface, resetButton, redraw) {
 
 bindRotation(state, $('hand'), $('reset-view'), drawTrialHand);
 
-function validHfDatasetUrl(raw) {
-  if (!raw) return null;
-  const url = new URL(raw, window.location.href);
-  if (url.origin !== 'https://huggingface.co' || !/^\/datasets\/[^/]+\/[^/]+\/?$/.test(url.pathname)) return null;
-  return url;
-}
-
 function configureDownload(metadata) {
-  const url = validHfDatasetUrl(metadata.dataset_url);
-  if (!url) return;
+  if (!metadata.dataset_url) return;
+  const url = new URL(metadata.dataset_url, window.location.href);
+  if (url.origin !== 'https://huggingface.co' || !/^\/datasets\/[^/]+\/[^/]+\/?$/.test(url.pathname)) return;
   const link = $('dataset-link');
   for (const resource of [link, $('paper-dataset-link')]) {
     resource.href = url.href;
@@ -325,19 +319,7 @@ function configureDownload(metadata) {
     resource.rel = 'noopener';
     resource.removeAttribute('aria-disabled');
   }
-  const mirrorUrl = validHfDatasetUrl(metadata.dataset_mirror_url);
-  const mirrorLink = $('dataset-mirror-link');
-  if (mirrorUrl && mirrorLink) {
-    link.textContent = localized('Hugging Face (AstrAlive) ↗', '在 Hugging Face 获取（星忆官方）↗');
-    mirrorLink.href = mirrorUrl.href;
-    mirrorLink.target = '_blank';
-    mirrorLink.rel = 'noopener';
-    mirrorLink.removeAttribute('aria-disabled');
-    mirrorLink.hidden = false;
-    mirrorLink.textContent = localized('Personal Mirror ↗', '个人镜像 ↗');
-  } else {
-    link.textContent = localized('View on Hugging Face ↗', '在 Hugging Face 获取数据 ↗');
-  }
+  link.textContent = localized('View on Hugging Face ↗', '在 Hugging Face 获取数据 ↗');
 }
 
 document.addEventListener('site-languagechange', () => {

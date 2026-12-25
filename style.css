@@ -259,7 +259,3 @@ body>main{padding-top:var(--header-height, 96px)}
 @media(max-width:560px){
   .signal-layout{grid-template-columns:minmax(0,1fr)}
 }
-
-.download-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.download-actions .button:not(.primary){background:var(--white);color:var(--ink);border:1px solid var(--line)}
-.download-actions .button:not(.primary)[href]:hover{background:var(--ice);border-color:var(--blue)}
