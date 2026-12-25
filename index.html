@@ -10,8 +10,8 @@
       if (localStorage.getItem('egomyo-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=resource-icons">
-  <script src="language.js" defer></script><script src="app.js?v=project" defer></script><script src="benchmark.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=astralive-links">
+  <script src="language.js" defer></script><script src="app.js?v=astralive-links" defer></script><script src="benchmark.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#explore" data-zh="跳到交互演示">Skip to the interactive demo</a>
@@ -64,7 +64,7 @@
             </a>
           </li>
           <li>
-            <a href="https://www.xy-ai.tech/en/" target="_blank" rel="noopener" aria-label="3 AstrAlive Intelligence" title="AstrAlive Intelligence">
+            <a href="https://www.astralive.cn/" target="_blank" rel="noopener" aria-label="3 AstrAlive Intelligence" title="AstrAlive Intelligence">
               <sup>3</sup><img src="assets/affiliations/astralive.webp" alt="" width="320" height="59">
             </a>
           </li>
@@ -212,7 +212,10 @@
         <div>
           <p class="download-description" data-zh="EgoMyo 公开版包含 33,989 条试次，按受试者和左右手分为 100 个数据包。数据包包含第一视角视频、18 通道腕部肌电，以及三维手部姿态、接触和力的标注。">The public EgoMyo release contains 33,989 trials across 100 archives, one per participant and hand. Each archive includes egocentric video, 18-channel wrist sEMG, and annotations for 3D hand pose, contact, and force.</p>
           <p class="download-description" data-zh="在 Hugging Face 上查阅数据集说明和发布清单，按需下载全部数据或选定的数据包。">Visit Hugging Face for the dataset card and release manifest. Download the full release or select individual archives.</p>
-          <a id="dataset-link" class="button primary" role="link" aria-disabled="true">Hugging Face</a>
+          <div class="download-actions">
+            <a id="dataset-link" class="button primary" role="link" aria-disabled="true">Hugging Face</a>
+            <a id="dataset-mirror-link" class="button" role="link" aria-disabled="true" hidden>Mirror</a>
+          </div>
         </div>
         <div class="directory">
           <div class="directory-heading"><span data-zh="发布文件">Release Files</span></div>
